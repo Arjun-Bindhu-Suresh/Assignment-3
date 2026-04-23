@@ -1,12 +1,10 @@
 import streamlit as st
 from openai import OpenAI
-import os
-from dotenv import load_dotenv
+from dotenv import dotenv_values
 from knowledge_base import search_knowledge_base
 
-load_dotenv()
-
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+config = dotenv_values(".env")
+client = OpenAI(api_key=config["OPENAI_API_KEY"])
 
 st.set_page_config(page_title="AI Health Advisor", page_icon="🏥", layout="wide")
 
